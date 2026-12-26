@@ -1,0 +1,13 @@
+octa symmetries 48 candidate segments 96 longest crosses 4 faces; excluded ranges 16 deepest 6 steps 9724
+loops 153 up to symmetry 11
+    8 copies corners [0, 1, 4] squared lengths ['1', '1', '1']
+   12 copies corners [0, 1, 4, 3] squared lengths ['1', '1', '1', '1']
+    3 copies corners [0, 1, 5, 3] squared lengths ['1', '1', '1', '1']
+   24 copies corners [0, 1, 4, 3, 2] squared lengths ['1', '1', '1', '1', '1']
+   12 copies corners [0, 1, 4, 3, 5, 2] squared lengths ['1', '1', '1', '1', '1', '1']
+    4 copies corners [0, 1, 4, 5, 3, 2] squared lengths ['1', '1', '1', '1', '1', '1']
+    6 copies corners [0, 5] squared lengths ['3', '3']
+   12 copies corners [0, 5] squared lengths ['3', '3']
+   24 copies corners [0, 1, 5] squared lengths ['1', '1', '3']
+   24 copies corners [0, 1, 4, 5] squared lengths ['1', '1', '1', '3']
+   24 copies corners [0, 1] squared lengths ['1', '7']

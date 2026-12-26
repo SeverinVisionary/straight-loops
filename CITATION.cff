@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "How Many Straight Loops Fit Around a Solid?: complete proof and programs"
+message: "If you use this work, please cite it as below."
+type: dataset
+version: "1.0"
+authors:
+  - given-names: Hanyu
+    family-names: Yang
+    orcid: "https://orcid.org/0009-0005-0419-4070"
+abstract: >-
+  The number of simple closed quasigeodesics through at least one vertex, up to symmetry: 11 for the octahedron, 13 for the icosahedron, 25 for the dodecahedron, and 18 + floor(h) + 4 ceil(h) for a box with sides 1, 1 and h > 2. The arguments, the programs and the text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. No person has checked the proof. It has not been peer reviewed.
+keywords:
+  - quasigeodesics
+  - convex polyhedra
+  - computer-assisted proof
+license:
+  - CC-BY-4.0
+  - MIT

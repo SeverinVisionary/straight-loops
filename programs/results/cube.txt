@@ -1,0 +1,17 @@
+cube symmetries 48 candidate segments 240 longest crosses 4 faces; excluded ranges 30 deepest 5 steps 16740
+loops 252 up to symmetry 15
+    8 copies corners [0, 5, 7] squared lengths ['2', '2', '2']
+    6 copies corners [0, 1, 2, 3] squared lengths ['1', '1', '1', '1']
+   24 copies corners [0, 1, 2, 7] squared lengths ['1', '1', '2', '2']
+    6 copies corners [0, 1, 6, 7] squared lengths ['1', '2', '1', '2']
+    6 copies corners [0, 5, 7, 2] squared lengths ['2', '2', '2', '2']
+   24 copies corners [0, 1, 2, 6, 7] squared lengths ['1', '1', '1', '1', '2']
+   12 copies corners [0, 1, 2, 6, 5, 4] squared lengths ['1', '1', '1', '1', '1', '1']
+    4 copies corners [0, 1, 2, 6, 7, 4] squared lengths ['1', '1', '1', '1', '1', '1']
+    6 copies corners [0, 1, 2, 6, 5, 4, 7, 3] squared lengths ['1', '1', '1', '1', '1', '1', '1', '1']
+   24 copies corners [0, 6] squared lengths ['5', '5']
+   12 copies corners [0, 6] squared lengths ['5', '5']
+   48 copies corners [0, 1, 6] squared lengths ['1', '2', '5']
+   24 copies corners [0, 1, 2, 6] squared lengths ['1', '1', '1', '5']
+   24 copies corners [0, 5] squared lengths ['2', '10']
+   24 copies corners [0, 1] squared lengths ['1', '13']

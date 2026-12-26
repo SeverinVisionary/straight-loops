@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlist{nosep}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother
+\tikzset{vis/.style={black!45,line width=.35pt},hid/.style={black!22,line width=.3pt},loop/.style={blue!75!black,line width=1.1pt,line cap=round},loophid/.style={blue!75!black,line width=.5pt,densely dashed},dot/.style={blue!75!black}}
+
+\title{How Many Straight Loops Fit Around a Solid? The Complete Proof}
+\author{Hanyu Yang}
+\date{}
+
+\begin{document}
+\maketitle
+
+This is the complete proof for the paper ``How Many Straight Loops Fit Around a Solid?''. The paper has the history, the credits and an outline. This document can be read without it.
+
+A \emph{solid} is a convex polyhedron. A \emph{segment} is a path on its surface that starts and ends at a vertex, passes through no other vertex, does not meet itself except that it may end where it began, and is straight: if the faces that it crosses are laid flat, one after the other, it becomes a straight line. A \emph{loop} is a closed curve on the surface that consists of finitely many segments, passes no point twice, and has at each of its vertices an angle of at most $180^\circ$ on either side. These angles are measured on the surface. At a vertex of a cube, for example, three right angles meet. The two angles beside the loop add up to $270^\circ$, so each of them must lie between $90^\circ$ and $180^\circ$.
+
+In the literature these loops are the \emph{simple closed quasigeodesics} that pass through at least one vertex.
+
+Two loops are \emph{the same up to symmetry} if a rotation or a reflection that takes the solid to itself takes one loop to the other.
+
+\begin{theorem}\label{t:solids}
+Up to symmetry the regular octahedron has exactly $11$ loops, the regular icosahedron exactly $13$, and the regular dodecahedron exactly $25$. If each copy is counted, the numbers are $153$, $597$ and $1607$.
+\end{theorem}
+
+Figures~\ref{f:oi} and~\ref{f:d} show the loops and Table~\ref{tab:loops} lists them.
+
+\begin{figure}[p]
+\centering
+\input{fig_octa}
+
+\vspace{5mm}
+\input{fig_icosa}
+\caption{All loops on the octahedron and on the icosahedron, up to symmetry. Hidden parts are dashed. On the icosahedron, numbers 2 and 12 are the two loops of Section~\ref{s:ico}.}
+\label{f:oi}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\input{fig_dodeca}
+\caption{All loops on the dodecahedron, up to symmetry.}
+\label{f:d}
+\end{figure}
+
+\begin{table}[p]
+\centering\small
+\begin{tabular}{@{}rlr@{\hspace{9mm}}rlr@{}}
+\toprule
+no. & squared lengths of the segments & copies & no. & squared lengths of the segments & copies\\
+\midrule
+\rows{tab_loops.tex}
+\bottomrule
+\end{tabular}
+\caption{The loops of Figures~\ref{f:oi} and~\ref{f:d}, with the segments in the order in which the loop passes them. The solids have edges of length 1, and $\varphi=(1+\sqrt5)/2$, so $\varphi^2$ belongs to the diagonal of a face of the dodecahedron. A loop has as many vertices as segments.}
+\label{tab:loops}
+\end{table}
+
+We take boxes with sides $1$, $1$ and $h$. The symmetries of such a box are the 16 symmetries of an upright prism over a square. We write $\fl h$ and $\ce h$ for $h$ rounded down and up.
+
+\begin{theorem}\label{t:long}
+For $h>2$ the box with sides $1,1,h$ has, up to symmetry, exactly
+\[
+18+\fl h+4\ce h
+\]
+loops. That is $5h+18$ if $h$ is an integer, and $5\fl h+22$ if not.
+\end{theorem}
+
+\begin{theorem}\label{t:table}
+For $\frac18\le h\le2$ the number of loops on this box, up to the 16 symmetries of an upright box, is as given in Table~\ref{tab:heights}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lr@{\hspace{12mm}}lr@{\hspace{12mm}}lr@{}}
+\toprule
+$h$ & loops & $h$ & loops & $h$ & loops\\
+\midrule
+$1/8$ & 81 & $1/4$ & 40 & between & 32\\
+between & 78 & between & 38 & $1$ & 30\\
+$1/7$ & 70 & $1/3$ & 34 & between & 33\\
+between & 68 & between & 33 & $\sqrt2$ & 32\\
+$1/6$ & 56 & $\sqrt2-1$ & 34 & between & 31\\
+between & 53 & between & 35 & $\sqrt3$ & 30\\
+$1/5$ & 49 & $1/2$ & 31 & between & 29\\
+between & 48 & between & 30 & $2$ & 29\\
+ & & $(\sqrt5-1)/2$ & 31 & & \\
+\bottomrule
+\end{tabular}
+\caption{The number of loops on the box with sides $1,1,h$, up to the 16 symmetries of an upright box. The list is read down the first column, then down the second and the third. The word ``between'' means all $h$ strictly between the value before and the value after it.}
+\label{tab:heights}
+\end{table}
+
+\section{Two more loops on the icosahedron}\label{s:ico}
+
+At each vertex of the icosahedron five triangles meet. So the angles add up to $300^\circ$, and each side of a loop must have between $120^\circ$ and $180^\circ$.
+
+\paragraph{Loop A.} Take two neighbouring vertices $u$ and $v$. Eight triangles contain $u$ or $v$. The boundary of this region is a closed curve of six edges. Two of its six vertices are neighbours of both $u$ and $v$, and three of the eight triangles meet there. This gives $180^\circ$ inside and $120^\circ$ outside. At the other four vertices two of the eight triangles meet, which gives $120^\circ$ inside and $180^\circ$ outside. So this boundary is a loop. It has two vertices of the solid on one side and four on the other.
+
+There is another loop of six edges: the boundary of the ten triangles that contain at least one vertex of a fixed triangle. It has three vertices on either side. The authors of~\cite{NO} give each loop a type, which here is $[1,1,1,1,1,1]$, and their Lemma~51 says that all but one of the types belong to exactly one loop. But two loops have the type $[1,1,1,1,1,1]$, and only the second is in their list.
+
+\paragraph{Loop B.} Take away the five triangles around some vertex and the five around the opposite vertex. The remaining ten triangles form a belt. Its two rims are pentagons. Laid flat, it is a strip of height $\frac{\sqrt3}2$ that closes up after length 5 (Figure~\ref{f:belt}). Let $P$ be a vertex on the upper rim and $Q$ the vertex on the lower rim that lies $\frac32$ to the right of $P$. Then $Q$ also lies $5-\frac32=\frac72$ to the left of $P$. Join $P$ and $Q$ by straight lines in both ways. Their squared lengths are $\frac94+\frac34=3$ and $\frac{49}4+\frac34=13$. Between the two rims, the distance from one line to the other around the belt lies strictly between 0 and 5. So the lines meet only at $P$ and $Q$. Between the two lines, inside the belt, the angle at $P$ is
+\[
+\arctan\sqrt3+\arctan\frac{7}{\sqrt3}=60^\circ+76.10\ldots^\circ=136.10\ldots^\circ ,
+\]
+and on the other side $163.89\ldots^\circ$ are left. At $Q$ the angles are the same. So the two lines form a loop.
+
+\begin{figure}[ht]
+\centering
+\input{fig_belt}
+\caption{The belt of ten triangles, laid flat; its left and right ends are glued together. The two lines from $P$ to $Q$ are loop B.}
+\label{f:belt}
+\end{figure}
+
+Lemma~22 of~\cite{NO} says that in every loop, with one exception, each segment is a shortest one between its two ends. The exception is the loop with an edge and a segment of squared length 19, our number 13. Loop B is a second exception, because its two segments have the same ends and different lengths.
+
+\section{The regular tetrahedron}
+
+It is known that tetrahedra with four congruent faces have arbitrarily long closed straight curves that avoid the vertices~\cite{Pro,AP}. The same idea gives loops through vertices.
+
+\begin{proposition}\label{p:tet}
+The regular tetrahedron has infinitely many loops, no two of which are the same up to symmetry.
+\end{proposition}
+\begin{proof}
+Tile the plane by triangles as large as a face and roll the tetrahedron over it. Each point of the plane is then touched by one point of the surface, no matter how the tetrahedron arrives there. The vertices of the tiling form a lattice, and they are touched by vertices. Points $x$ and $y$ of the plane belong to the same point of the surface exactly if a sequence of half-turns about lattice points takes $x$ to $y$.
+
+Take a linear map of the plane that takes the lattice onto itself. It turns half-turns about lattice points into such half-turns. So it gives a bijection of the surface onto itself that takes straight paths to straight paths and vertices to vertices. At a vertex of the regular tetrahedron the angles add up to only $180^\circ$, so the condition on the angles always holds. Hence the image of a loop is a loop. The boundary of a face is a loop, with segments along the lattice vectors $a$, $b$ and $b-a$, where $a$ and $b$ span the lattice. Under the map with $a\mapsto a$ and $b\mapsto b+na$ its length grows without bound with $n$. Loops of different lengths are not the same up to symmetry.
+\end{proof}
+
+The authors of~\cite{cube} ask: ``Is there a finite upper bound to the number of simple closed quasigeodesics (that are not geodesics) on a given nondegenerate polyhedron of $n$ vertices?'' O'Rourke and V\^{\i}lcu~\cite{OV} ask the same for tetrahedra. As the questions are worded, the answer to both is no, because of the regular tetrahedron. But this solid is special: the angles at its vertices add up to only $180^\circ$, so no loop is ever forbidden by its angles.
+
+\section{Long boxes}\label{s:long}
+
+In this section $h>2$, and we prove Theorem~\ref{t:long}. Let the box stand on a square. The four upright faces form a \emph{belt}. It is flat, it has height $h$, and it closes up after length 4. We measure positions on its two rims to the right, as seen from outside, so that the vertices have positions $0,1,2,3$ on either rim. Positions are taken modulo 4.
+
+Take a loop. Inside the belt there are no vertices, so there it consists of straight lines that run from one rim to the other. We call them \emph{traverses}. The other parts of the loop lie in the top square or in the bottom square, rims included. The \emph{slope} of a traverse is the distance by which it moves to the right on its way up, divided by $h$.
+
+Two traverses can meet at most at an end. So the distance from one to the other, measured to the right, is a number from 0 to 4 on either rim. It changes from rim to rim by $h$ times the difference of the slopes. Therefore
+\begin{equation}\label{e:slopes}
+\text{any two slopes }t,t'\text{ of traverses of a loop satisfy }|t-t'|\le\tfrac4h<2 .
+\end{equation}
+At each vertex the belt has $180^\circ$ and the square has $90^\circ$. The two sides of the loop must have at least $90^\circ$ and at most $180^\circ$ each.
+
+\paragraph{Pieces at a vertex.} Suppose that both pieces of the loop at a vertex lie in the same square. The angle between them inside the square must be at least $90^\circ$, so both are edges of the rim. Now suppose that both are traverses. The angle between them in the belt must be at least $90^\circ$. Then one slope is positive, one is negative, and the product of their sizes is at least 1, so they differ by at least 2. This contradicts~(\ref{e:slopes}). So
+\begin{equation}\label{e:one}
+\text{no two traverses end at the same point.}
+\end{equation}
+
+\paragraph{Arcs.} The part of the loop in the top square between two traverses is called an \emph{arc}. Let $t$ and $t'$ be the slopes of the two traverses. The arcs are shown in Figure~\ref{f:arcs}.
+
+(a) \emph{The arc has no vertex.} Then it is a straight line through the square. If it left through a neighbouring side, then $t'=-1/t$ and $|t-t'|=|t|+1/|t|\ge2$, against~(\ref{e:slopes}). So it goes to the opposite side. We call this arc N. Up to a rotation it comes in at a position $s$ between 0 and 1 and leaves at $3-s-t$. Both $s$ and $s+t$ lie strictly between 0 and 1, and $t'=t$.
+
+(b) \emph{The arc has exactly one vertex $c$.} One of the two pieces at $c$ is a traverse, say with slope $t$. The other piece goes through the square to an inner point of a side, and the next traverse, with slope $t'$, begins there. This arc is called M, and there are two cases:
+\begin{align*}
+-1<t'<0:&\quad\text{the next traverse is at }c+1-t',\text{ and the angles are allowed exactly if }t\ge t';\\
+0<t'<1:&\quad\text{the next traverse is at }c-1-t',\text{ and the angles are allowed exactly if }t\le t'.
+\end{align*}
+In the first case the line through the square makes the angle $\arctan|t'|$ with the edge from $c$ to $c+1$, and the traverse makes the angle $90^\circ+\arctan t$ with this edge. So on this side there are $90^\circ+\arctan t-\arctan t'$. This is at least $90^\circ$ exactly if $t\ge t'$. It is never more than $180^\circ$, since otherwise $t$ and $t'$ would differ by at least 2, as above. The second case is the mirror image of the first.
+
+(c) \emph{The arc is a diagonal.} We call this arc G. It joins traverses at $c$ and $c+2$. The angles are allowed exactly if $|t|\le1$ and $|t'|\le1$, since the diagonal makes $45^\circ$ with the edges.
+
+(d) \emph{The arc consists of $j$ edges of the rim}, $j=1,2,3$. We call it E$_j$. It joins a traverse at $c$ to a traverse at $c+j$, with slopes $t$ and $t'$. At $c$ the angle between the first edge and the traverse is $90^\circ+\arctan t$ in the belt, and $180^\circ-\arctan t$ on the other side. So $t\ge0$, and in the same way $t'\le0$. At the vertices in between the angles are $90^\circ$ and $180^\circ$.
+
+There are no other arcs, because an arc with more than one straight piece has only edges of the rim. For the bottom square the same holds with all slopes negated. In particular, if $t$ is the slope at the vertex $c$ of a lower arc M, then the other traverse is at $c+1+t'$ with $t\le t'$ if $0<t'<1$, and at $c-1+t'$ with $t\ge t'$ if $-1<t'<0$.
+
+\begin{figure}[ht]
+\centering
+\input{fig_arcs}
+\caption{The arcs in the top square. The dotted lines are the first parts of the traverses, on side faces that are folded outwards.}
+\label{f:arcs}
+\end{figure}
+
+\paragraph{No traverse.} Then the loop lies in one square and is its boundary. This gives \textbf{1} loop up to symmetry.
+
+\paragraph{Four or more traverses.} Let there be $2p$ traverses, $p\ge2$. The top square contains $p$ arcs that do not meet. If one of them is G, E$_2$ or E$_3$, then there is no room for a second one. Indeed, a part of the square that is left beside it has at most one free vertex, and it touches only the sides at this vertex, or only one side. But N joins opposite sides, M joins a vertex to a side that does not contain it, and each arc E contains at least two vertices. So all $p$ arcs are N, M or E$_1$.
+
+The arcs cut the square into $p+1$ parts, where an arc E$_1$ cuts off nothing but its own edge. At least two arcs have a part beside them that touches no other arc. We call them \emph{outer} arcs and this part their free side. The free side of an outer arc contains at least two vertices of the square, counting those on the arc itself. For N there are two vertices on either side, and E$_1$ contains two. If M goes from $c$ to the side beyond $c+1$, then the triangle that it cuts off with $c+1$ has no room for another arc, so this triangle is its free side, with the vertices $c$ and $c+1$; the other case is the mirror image. The free sides of two outer arcs have no vertex in common. So there are exactly two outer arcs.
+
+On the rim, the two traverses at an outer arc are neighbours, with the free side between them. This \emph{outer gap} has length more than 1 for N, $1+|t'|>1$ for M, and 1 for E$_1$. Let $t_1$ be the slope of the traverse at the left end of the gap and $t_2$ the slope at its right end. In all three cases $t_1\ge t_2$, by (a), (b) and (d). So on the lower rim the distance between these two traverses is again at least 1. In the same way the bottom square has two outer gaps, and on the upper rim the same pairs of traverses have distances of at least~1.
+
+An outer gap of the top cannot belong to the same two traverses as an outer gap of the bottom. Otherwise these two traverses would be joined at both ends and form the whole loop, but $p\ge2$. The traverses do not cross, so they come in the same order around the belt on both rims, and neighbours on one rim are neighbours on the other. So there are four different pairs of neighbouring traverses with distances of at least 1 on both rims. All distances between neighbours add up to 4 on each rim, and by~(\ref{e:one}) none is 0. Hence there are exactly four traverses, and all distances are 1. So the outer arcs are E$_1$ in both squares, and all slopes are equal. By (d) they are 0. The loop consists of the four upright edges, two opposite edges on top and the other two edges at the bottom. This gives \textbf{1} loop up to symmetry.
+
+\paragraph{Two traverses.} Now there is one arc in each square. Let $t_1,t_2$ be the slopes, and let $g$ and $g'$ be the distances from traverse 1 to traverse 2, to the right, on the upper and on the lower rim. Then
+\begin{equation}\label{e:gap}
+g-g'=h(t_2-t_1),\qquad 0<g<4,\quad 0<g'<4 .
+\end{equation}
+This is an equation between numbers, not only modulo~4. Conversely, two arcs whose ends are joined by two traverses with~(\ref{e:gap}) form a loop if the conditions in (a)--(d) hold. We go through all pairs of arcs. The symmetries let us exchange top and bottom, and they let us exchange left and right. Both negate all slopes. If traverse 1 ends at a vertex on both rims, then $x_1=ht_1$ is an integer, and the same holds for $x_2=ht_2$ and traverse 2.
+
+\smallskip
+\emph{E and E.} Let traverse 1 be at the left end of the upper arc E$_j$. Then $g=j$, $x_1\ge0\ge x_2$ and $g'=j+x_1-x_2$. In the bottom square the slope is at most 0 at the left end of an arc E$_k$ and at least 0 at its right end. If its left end is at traverse 1, then $x_1=x_2=0$ and $k=j$. This gives three loops, $j=1,2,3$. If its left end is at traverse 2, then $k=4-g'$, so $x_1-x_2=4-j-k$. For $j=k=1$ the pair $(x_1,x_2)$ is $(2,0)$, $(1,-1)$ or $(0,-2)$, and the first and the last are mirror images: two loops. For $j=1$, $k=2$ it is $(1,0)$ or $(0,-1)$, again mirror images, and $j=2$, $k=1$ is the same upside down: one loop. For $\{j,k\}=\{1,3\}$ and for $j=k=2$ it is $(0,0)$: one loop each. Together these are \textbf{8} loops.
+
+\emph{E and G.} Let E$_j$ be above, with traverse 1 at its left end. Then $g=j$ and $g'=2$, so $x_1-x_2=2-j$ with $x_1\ge0\ge x_2$. Up to a mirror image the solutions are $j=1$, $(x_1,x_2)=(1,0)$ and $j=2$, $(x_1,x_2)=(0,0)$: \textbf{2} loops.
+
+\emph{E and N.} The slopes are equal because of N, and one is at least 0 and one at most 0 because of E. So both are 0, and the ends of N lie below vertices. But they are not vertices: \textbf{no} loop.
+
+\emph{E and M.} Let E$_j$ be above, with traverse 1 at its left end, and let the vertex of M be at traverse 2; the other case is the mirror image. Then $x_2\le0$ is an integer. We have $t_1\ge0$ because of E, and $t_1\ne0$ because of M. So on the lower rim traverse 1 is $1+t_1$ to the right of traverse 2, that is, $g'=3-t_1$, and the condition $t_2\le t_1$ holds. With $g=j$, (\ref{e:gap}) gives $t_1=(3-j+x_2)/(h+1)$. This is positive only for $(j,x_2)=(1,0),(1,-1),(2,0)$, and then it is less than 1: \textbf{3} loops.
+
+\emph{G and G.} Here $g=g'=2$, so $t_1=t_2=x/h$ with an integer $x$ and $|x|\le h$. Mirror images change the sign of $x$: \textbf{$1+\fl h$} loops.
+
+\emph{G and N.} The slopes are equal because of N; let $t$ be their value. Let G be above. Again $g=g'=2$. The ends of the lower arc N are at $s$ and $3-s+t$, up to a rotation, where $s$ and $s-t$ lie between 0 and 1. Their distance is 2, so $s=(1+t)/2$. The upper end of this traverse is at $s+ht$ and is a vertex, so $(1+t)/2+ht$ is an integer. This means $t=q/(2h+1)$ with an odd number $q$. Any such $t$ with $|t|<1$ gives a loop. Up to mirror images $0<q<2h+1$: \textbf{$\ce h$} loops.
+
+\emph{G and M.} Let G be above, let the vertex of M be at traverse 2, and by a mirror image let $t_1>0$. Then $x_2$ is an integer, $g=2$ and $g'=3-t_1$, and (\ref{e:gap}) gives $t_1=(x_2+1)/(h+1)$. So $0<t_1<1$ means $0\le x_2<h$, and then $t_2\le t_1$ and $|t_2|\le1$ hold: \textbf{$\ce h$} loops.
+
+\emph{N and N.} This curve has no vertex: \textbf{no} loop.
+
+\emph{N and M.} The slopes are equal because of N; let $t$ be their value. Let N be above, and by a mirror image let $t>0$. On the upper rim the two distances between the traverses are $3-2s-t$ and $1+2s+t$, on the lower rim they are $3-t$ and $1+t$, and by~(\ref{e:gap}) these are the same two numbers. So $s=0$ or $s+t=1$, which is excluded in (a): \textbf{no} loop.
+
+\emph{M and M, both vertices at traverse 1.} Then $x_1$ is an integer, and by a mirror image $t_2>0$. On the upper rim traverse 2 is $1+t_2$ to the left of traverse 1, on the lower rim $1+t_2$ to the right. So $g=3-t_2$ and $g'=1+t_2$, and (\ref{e:gap}) gives $t_2=(x_1+2)/(h+2)$. Now $0<t_2<1$ means $-1\le x_1<h$, and then the condition $t_1\le t_2$ holds: \textbf{$1+\ce h$} loops.
+
+\emph{M and M, upper vertex at traverse 1 and lower vertex at traverse 2.} By a mirror image $t_2>0$. As before, $g=3-t_2$ and $t_1\le t_2$. The lower arc needs $t_1\ne0$. If $t_1>0$, then $g'=3-t_1$, and the lower arc needs $t_2\le t_1$. So $t_1=t_2=t$. The lower end of traverse 2 is $1+t+ht$ to the left of the upper vertex, and it must be a vertex. So $t=K/(h+1)$ with an integer $K$, $0<K<h+1$. These are $\ce h$ loops. If $t_1<0$, then $g'=1-t_1$, and the condition $t_1\le t_2$ of the lower arc holds. By~(\ref{e:gap}), $t_2-t_1=2/(h+1)$. As before, $(h+1)t_2$ is an integer, and since $t_1<0<t_2$, it is 1. So $t_2=-t_1=1/(h+1)$. This is one more loop. Together these are \textbf{$1+\ce h$} loops.
+
+\smallskip
+No two of these loops are the same up to symmetry. Indeed, a symmetry of the box keeps the kinds of the arcs, the sizes of the slopes, and whether the two slopes are equal. It also keeps whether two arcs E lie above each other, and whether the vertices of two arcs M are at the same traverse. The sum is
+\[
+1+1+8+2+3+(1+\fl h)+\ce h+\ce h+(1+\ce h)+(1+\ce h)=18+\fl h+4\ce h .
+\]
+This proves Theorem~\ref{t:long}. Each of these loops has at least two vertices, so for $h>2$ there is no loop through a single vertex. Figure~\ref{f:box} shows the 32 loops for $h=\frac52$ in the order of the proof.
+
+\begin{figure}[ht]
+\centering
+\input{fig_box}
+\caption{The 32 loops on the box with sides $1,1,\frac52$. The first is the boundary of a square, the second (zigzag) has four traverses, and the others have two. The letters are the kinds of the two arcs; M\,--\,M$'$ means that the two vertices are at different traverses.}
+\label{f:box}
+\end{figure}
+
+For $h=2$ the slopes in~(\ref{e:slopes}) can differ by exactly 2. Then the box has one more loop than the formula says: 29 by Table~\ref{tab:heights}, not 28. Its two segments cross the belt with slopes 1 and $-1$ and have the same two ends.
+
+\section{The search}\label{s:search}
+
+A loop consists of segments, and a segment might be long. The search follows all directions from a vertex and shows that after a while no direction is left that could belong to a loop. For the cube this was done in~\cite{cube} with an analysis of slopes. We let a program do it for any solid.
+
+\paragraph{When two paths must meet.} Take a path that starts at a vertex and is followed over some faces. In each face it has a straight \emph{piece}. We note the \emph{marks} where the piece enters and leaves the face. A mark is a vertex or a side of the face. The marks of a face have a cyclic order along its boundary. A segment that is an edge of the solid is a piece between two neighbouring vertices, and it is entered in both faces at this edge.
+
+Let two paths have pieces in the same face, or let one path have two different pieces there. As long as both paths leave the face through the same side, we go on to the next face, in both directions. One of the paths may be read backwards. This gives a \emph{common stretch}: a chain of faces that both paths follow. Glue copies of these faces together in this order. The result is a flat disc $D$ without vertices in its inside, and both paths run through it as straight lines from boundary to boundary. We say that the stretch is \emph{known at both ends} if both paths have been followed far enough to know their marks there. If these four marks are all different, and those of one path separate those of the other on the boundary of $D$, we say that the stretch \emph{forces a meeting}.
+
+\begin{lemma}\label{l:forced}
+If a stretch forces a meeting, then the two paths meet at a point inside both. If it belongs to two different pieces of one path, then this path meets itself.
+\end{lemma}
+\begin{proof}
+In $D$ two lines join separated pairs of boundary points, so they meet. They do not meet at a vertex, because both lines would have this vertex as a mark. So they meet at a point inside both paths. In the case of one path we have to show that this point is passed at two different times. The two lines in $D$ use in each face two pieces of the path. If both are read forwards, their numbers differ by a constant that is not 0. If one is read backwards, the numbers could agree somewhere, or change places between two faces in a row. In the first case the path would enter and leave a face through the same side. In the second case two pieces in a row would lie in the same face. Both are impossible.
+\end{proof}
+
+The marks do not change if the direction of a path is changed a little. So one test of this kind decides for a whole range of directions.
+
+\begin{lemma}\label{l:missed}
+If two different segments meet at a point that is not a vertex, then some stretch forces a meeting. The same holds if a straight path from vertex to vertex meets itself at such a point.
+\end{lemma}
+\begin{proof}
+Let $x$ be the point. The two lines cross at $x$. Otherwise they would run along each other in both directions up to the next vertex. Then two segments would be the same, and a single path would have to turn round in the middle or to pass through a vertex.
+
+Suppose first that neither line runs along an edge through $x$. Take the longest common stretch around $x$. In the flat disc $D$ two straight lines meet at most once, since a region between two meeting points would have two positive angles with sum 0. So the two lines meet only at $x$, and they have no vertex in common at an end of $D$. They have no side in common there either, because then the stretch would be longer. So the four marks are different, and since the lines cross exactly once in $D$, the marks separate each other.
+
+If one line runs along an edge $e$ with $x$ inside $e$, then the other one crosses $e$. In a face at $e$ it has the mark $e$ and another mark that is not an end of $e$. The piece along $e$ has the two ends of $e$ as its marks, and these are the neighbours of the mark $e$. So the marks separate each other in this one face.
+\end{proof}
+
+\paragraph{The search from one vertex.} Fix a vertex $v$. A \emph{range} is an open interval of directions at $v$ such that all paths in these directions run through the same faces and sides for a while. We begin with the ranges between the edges and the diagonals of the faces at $v$. To \emph{extend} a range we go to the next face. The directions that hit a vertex of that face give finitely many straight paths from vertex to vertex, which are recorded. Between them the range splits into smaller ones, one for each side through which the paths can leave.
+
+A recorded path is dropped if it must meet itself by Lemma~\ref{l:forced}. A range is \emph{closed}, that is, not followed any more, for one of two reasons:
+\begin{enumerate}[label=(\roman*)]
+\item By Lemma~\ref{l:forced} every path in the range meets itself.
+\item No loop can contain a segment that starts in this range. To see this, suppose that there is such a loop and follow it backwards from $v$. All possibilities for the segment before $v$, for the one before that, and so on, are followed in the same way as above, with ranges. A possibility fails if at some vertex the two angles cannot both be at most $180^\circ$, or if a vertex is passed twice, or if one of the new paths must meet itself, another one, or the known part of the paths in the range, or if the loop comes back to $v$ in a direction that does not belong to the range. If every possibility fails, the range is closed.
+\end{enumerate}
+If a possibility comes back to $v$ in a direction of the range, or if it has not failed after a certain number of faces, the range is not closed but extended. When no range is left, the search stops.
+
+\begin{lemma}\label{l:complete}
+If the search from $v$ stops, then every segment that starts at $v$ and belongs to a loop has been recorded.
+\end{lemma}
+\begin{proof}
+Take such a segment. At each time it has been recorded, or it starts in a range that is still being followed. This is true at the beginning, and it stays true when a range is extended. A range that contains the direction of the segment is never closed, because both (i) and (ii) would contradict the loop. The segment does not meet itself, so it is not dropped. At the end no range is left.
+\end{proof}
+
+Then the program builds all closed chains of recorded segments that pass no vertex twice, have allowed angles at each vertex, and contain no two segments for which a stretch forces a meeting. By Lemma~\ref{l:missed} these are loops, and by Lemma~\ref{l:complete} there are no others. The search is run from one vertex of each kind, and the segments at the other vertices are images under the symmetries.
+
+That the search stops is not proved in general. It is observed in each case, and this is enough for the theorems. The numbers are small. On the dodecahedron 114 ranges were closed, the longest of them after nine faces.
+
+\paragraph{Exact arithmetic.} No floating-point numbers are used. In the plane, the vertices of the unfolded octahedron and icosahedron lie on a triangular lattice, and the vertices of the unfolded dodecahedron are sums of fifth roots of unity with integer coefficients. All decisions are signs of integers or of numbers $a+b\sqrt5$. For the boxes all coordinates have the form $a+bh$ with integers $a$ and $b$, and all decisions are signs of polynomials in $h$ of degree at most 2.
+
+\paragraph{All heights at once.} The program notes all polynomials whose signs it has used for some $h$. As long as $h$ does not reach a root of one of them, every decision stays the same, and so does the list of loops. This gives an open interval around $h$. The gaps that are left are treated in the same way. Each end point is treated on its own, also exactly; it is rational or has the form $(p+q\sqrt D)/r$. The range $\frac18\le h\le8$ is covered by 77 intervals and their 78 end points. This proves Theorem~\ref{t:table}, and for $2<h\le8$ it confirms Theorem~\ref{t:long}. The same lists show which boxes have a loop through a single vertex. Up to symmetry there are two such loops for $1<h<\sqrt3$, one for $\sqrt2-1<h<1$ and for $\sqrt3\le h<2$, and none for the other $h$ in this range.
+
+\section{Programs and tests}\label{s:programs}
+
+The programs and their output are public:
+\begin{center}\url{https://github.com/SeverinVisionary/straight-loops}\end{center}
+One command repeats all computations. It takes about ten minutes on a computer with four cores. The programs treat four solids, the three of Theorem~\ref{t:solids} and the cube. For the cube they find 15 loops up to symmetry, 252 with all copies; the 15 are in agreement with~\cite{cube}.
+
+\paragraph{A second program.} It shares no code with the first. For each solid it receives the list of recorded segments, closed ranges and loops that the first program has written. It confirms that segments and closed ranges together cover all directions, that every closed range is rightly closed, and that the segments give exactly these loops, each with the right number of copies. It uses floating-point arithmetic. Each number whose sign matters is 0, or its size is above a bound that is computed for every run; the smallest of these bounds was $8.4\cdot10^{-11}$. The program takes a number below $10^{-12}$ for 0, and it stops if a number lies between $10^{-12}$ and $5\cdot10^{-11}$. This never happened. The rounding errors themselves were not estimated. This program confirms Theorem~\ref{t:solids}. For the boxes it confirms the lists at 232 heights: all 78 end points, and two heights in each interval. It rests on the same lemmas as the first program.
+
+\paragraph{A third program.} It counts the loops directly from the definition, among all segments up to a given length. So it cannot prove that there are no more, but it does not use the lemmas of Section~\ref{s:search}. It gives the same numbers for the four solids and for 62 boxes, among them boxes for every entry of Table~\ref{tab:heights} and boxes up to $h=15.5$. For the boxes it also confirms the numbers of loops through a single vertex.
+
+\paragraph{Tests.} For ten heights between 2 and 15.5 a program builds the loops from the slopes in Section~\ref{s:long} and compares them, one by one, with the list of the search. They agree. Errors were planted in the lists given to the second program: a loop or a segment left out, a range left out or wrongly closed, a face reversed, and others. All were noticed. If the search on the four solids is run from all vertices and not only from one, the numbers of loops are the same.
+
+
+
+\section*{How this proof was made}
+
+The arguments, the programs and this text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. At the time of writing no person has checked the proof. The programs are public so that others can do so.
+
+
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{0pt}
+\bibitem{AP} A. Akopyan and A. Petrunin, \emph{Long geodesics on convex surfaces}, Mathematical Intelligencer 40 (2018), 26--31.
+\bibitem{cube} MIT CompGeom Group, H. A. Akitaya, E. D. Demaine, A. Hesterberg, T. C. Hull, A. Lubiw, J. Lynch, K. Mundilova, C. Nara, J. O'Rourke, F. Stock, J. Tkadlec and R. Uehara, \emph{Quasigeodesics on the cube}, in: 37th Canadian Conference on Computational Geometry (CCCG 2025), 78--84; \url{https://arxiv.org/abs/2503.10376}.
+\bibitem{NO} C. Nara and J. O'Rourke, \emph{Quasigeodesics on the regular icosahedron}, 2025, \url{http://www.science.smith.edu/~jorourke/Papers/QonI.pdf}.
+\bibitem{OV} J. O'Rourke and C. V\^{\i}lcu, \emph{Simple closed quasigeodesics on tetrahedra}, Information 13 (2022), 238.
+\bibitem{Pro} V. Yu. Protasov, \emph{Closed geodesics on the surface of a simplex}, Sbornik: Mathematics 198 (2007), 243--260.
+\end{thebibliography}
+\end{document}

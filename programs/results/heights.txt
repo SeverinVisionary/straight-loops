@@ -1,0 +1,39 @@
+all heights above 2 agree with 18 + floor(h) + 4 ceil(h)
+covered without gap from (1, 0, 8, 0) to (8, 0, 1, 0) (p,q,r,D) = (p+q sqrt D)/r; 77 cells
+h = 1/8 = 0.12500                              count 81 with one corner 0 copies 656
+(1/8 = 0.12500, 1/7 = 0.14286)                 count 78 with one corner 0 copies 644
+h = 1/7 = 0.14286                              count 70 with one corner 0 copies 564
+(1/7 = 0.14286, 1/6 = 0.16667)                 count 68 with one corner 0 copies 556
+h = 1/6 = 0.16667                              count 56 with one corner 0 copies 436
+(1/6 = 0.16667, 1/5 = 0.20000)                 count 53 with one corner 0 copies 424
+h = 1/5 = 0.20000                              count 49 with one corner 0 copies 384
+(1/5 = 0.20000, 1/4 = 0.25000)                 count 48 with one corner 0 copies 380
+h = 1/4 = 0.25000                              count 40 with one corner 0 copies 300
+(1/4 = 0.25000, 1/3 = 0.33333)                 count 38 with one corner 0 copies 292
+h = 1/3 = 0.33333                              count 34 with one corner 0 copies 252
+(1/3 = 0.33333, (-1+1 sqrt2)/1 = 0.41421)      count 33 with one corner 0 copies 248
+h = (-1+1 sqrt2)/1 = 0.41421                   count 34 with one corner 0 copies 256
+((-1+1 sqrt2)/1 = 0.41421, 1/2 = 0.50000)      count 35 with one corner 1 copies 272
+h = 1/2 = 0.50000                              count 31 with one corner 1 copies 232
+(1/2 = 0.50000, (-1+1 sqrt5)/2 = 0.61803)      count 30 with one corner 1 copies 228
+h = (-1+1 sqrt5)/2 = 0.61803                   count 31 with one corner 1 copies 244
+((-1+1 sqrt5)/2 = 0.61803, 1/1 = 1.00000)      count 32 with one corner 1 copies 260
+h = 1/1 = 1.00000                              count 30 with one corner 0 copies 252
+(1/1 = 1.00000, (0+1 sqrt2)/1 = 1.41421)       count 33 with one corner 2 copies 298
+h = (0+1 sqrt2)/1 = 1.41421                    count 32 with one corner 2 copies 282
+((0+1 sqrt2)/1 = 1.41421, (0+1 sqrt3)/1 = 1.73205) count 31 with one corner 2 copies 266
+h = (0+1 sqrt3)/1 = 1.73205                    count 30 with one corner 1 copies 250
+((0+1 sqrt3)/1 = 1.73205, 2/1 = 2.00000)       count 29 with one corner 1 copies 242
+h = 2/1 = 2.00000                              count 29 with one corner 0 copies 238
+(2/1 = 2.00000, 3/1 = 3.00000)                 count 32 with one corner 0 copies 274
+h = 3/1 = 3.00000                              count 33 with one corner 0 copies 278
+(3/1 = 3.00000, 4/1 = 4.00000)                 count 37 with one corner 0 copies 318
+h = 4/1 = 4.00000                              count 38 with one corner 0 copies 322
+(4/1 = 4.00000, 5/1 = 5.00000)                 count 42 with one corner 0 copies 362
+h = 5/1 = 5.00000                              count 43 with one corner 0 copies 366
+(5/1 = 5.00000, 6/1 = 6.00000)                 count 47 with one corner 0 copies 406
+h = 6/1 = 6.00000                              count 48 with one corner 0 copies 410
+(6/1 = 6.00000, 7/1 = 7.00000)                 count 52 with one corner 0 copies 450
+h = 7/1 = 7.00000                              count 53 with one corner 0 copies 454
+(7/1 = 7.00000, 8/1 = 8.00000)                 count 57 with one corner 0 copies 494
+h = 8/1 = 8.00000                              count 58 with one corner 0 copies 498
